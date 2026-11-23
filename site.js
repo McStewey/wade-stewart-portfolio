@@ -5,7 +5,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (main && work && aiSkills) {
     main.insertBefore(work, aiSkills);
+
+    if (window.location.hash) {
+      requestAnimationFrame(() => {
+        document.querySelector(window.location.hash)?.scrollIntoView();
+      });
+    }
   }
+
+  work?.querySelectorAll(".project").forEach((project, index) => {
+    if (index >= 4) project.classList.add("compact-project");
+  });
 
   const aiIntro = aiSkills?.querySelector(".section-heading > p");
   if (aiIntro) {
